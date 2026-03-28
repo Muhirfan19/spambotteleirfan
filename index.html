@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ULTIMATE SPAM BOT - Irfan Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%); }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .terminal { background: #0a0a0a; font-family: 'Courier New', monospace; }
+        .glow { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 5px rgba(59,130,246,0.5); } 50% { box-shadow: 0 0 20px rgba(59,130,246,0.8); } }
+        .spinner { border: 2px solid rgba(255,255,255,0.3); border-top: 2px solid #3b82f6; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 rounded-full px-6 py-2 mb-4">
+                <span class="text-white font-bold">🔥 ULTIMATE SPAM BOT 🔥</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Spam Bot <span class="text-blue-400">Telegram</span></h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Tanpa batas, tanpa DB, langsung gas! Test partner lo sekarang juga.</p>
+        </div>
+
+        <!-- Main Panel -->
+        <div class="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            <!-- Left Panel - Control -->
+            <div class="glass rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fab fa-telegram text-3xl text-blue-400"></i>
+                    <h2 class="text-xl font-bold text-white">Konfigurasi Bot</h2>
+                </div>
+                
+                <form id="spamForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">🤖 Bot Token</label>
+                        <input type="text" id="botToken" placeholder="1234567890:ABCdefGHIJklmNOPqrstUVwxyz" 
+                               class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 font-mono">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">🎯 Chat ID / Username</label>
+                        <input type="text" id="chatId" placeholder="@username atau 123456789" 
+                               class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-300 mb-2">💬 Pesan (support HTML)</label>
+                        <textarea id="pesan" rows="3" placeholder="&lt;b&gt;🔥 PENTING!&lt;/b&gt;&#10;Jangan pernah klik link mencurigakan!&#10;Aman berinternet bersama Irfan Cloud" 
+                                  class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 font-mono text-sm"></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">📊 Jumlah Pesan</label>
+                            <input type="number" id="jumlah" value="10" min="1" 
+                                   class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">⏱️ Delay (detik)</label>
+                            <input type="number" id="delay" value="1" min="0.1" step="0.1" 
+                                   class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">⚡ Parallel Request</label>
+                            <select id="parallel" class="w-full bg-black/50 border border-gray-700 rounded-xl px-4 py-3 text-white">
+                                <option value="1">1 (Stabil)</option>
+                                <option value="2">2 (Cepat)</option>
+                                <option value="3">3 (Super Cepat)</option>
+                                <option value="5">5 (Extreme)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-300 mb-2">🔄 Loop Mode</label>
+                            <div class="flex items-center h-full pt-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" id="loopMode" class="w-5 h-5 text-blue-600 bg-black/50 border-gray-700 rounded focus:ring-blue-500">
+                                    <span class="ml-2 text-white">Infinite Loop</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 rounded-xl transition-all duration-300 glow">
+                        <i class="fas fa-bomb mr-2"></i> SPAM SEKARANG!
+                    </button>
+                    
+                    <button type="button" id="stopBtn" class="w-full bg-red-600/20 border border-red-600 hover:bg-red-600/40 text-red-400 font-bold py-3 rounded-xl transition-all duration-300 hidden">
+                        <i class="fas fa-stop mr-2"></i> STOP SPAM
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Right Panel - Live Log -->
+            <div class="glass rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-terminal text-2xl text-green-400"></i>
+                        <h2 class="text-xl font-bold text-white">Live Log</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="clearLog" class="text-gray-400 hover:text-white text-sm px-3 py-1 rounded-lg hover:bg-white/10">
+                            <i class="fas fa-trash-alt"></i> Clear
+                        </button>
+                        <button id="exportLog" class="text-gray-400 hover:text-white text-sm px-3 py-1 rounded-lg hover:bg-white/10">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="logArea" class="terminal rounded-xl p-4 h-96 overflow-y-auto font-mono text-xs space-y-1 bg-black/50">
+                    <div class="text-gray-500 text-center py-10">⏳ Menunggu eksekusi...</div>
+                </div>
+                
+                <div class="mt-4 pt-4 border-t border-gray-700 flex justify-between text-xs text-gray-500">
+                    <span><i class="fas fa-server mr-1"></i> <?php echo gethostname(); ?></span>
+                    <span><i class="fas fa-globe mr-1"></i> Unlimited Mode</span>
+                    <span id="liveTime"><i class="far fa-clock mr-1"></i> <?php echo date('H:i:s'); ?></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Preset Templates -->
+        <div class="max-w-6xl mx-auto mt-8">
+            <div class="glass rounded-2xl p-4">
+                <h3 class="text-white font-semibold mb-3"><i class="fas fa-bolt text-yellow-400 mr-2"></i> Preset Pesan Edukasi</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button class="preset-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1 rounded-lg text-sm" data-msg="<b>⚠️ PERINGATAN PENTING!</b>\n\nJangan pernah klik link mencurigakan!\nJangan share OTP ke siapapun!\nBank/dompet digital tidak pernah minta data via link.\n\nStay safe! 🔒">⚠️ Peringatan Phishing</button>
+                    <button class="preset-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1 rounded-lg text-sm" data-msg="<b>🎉 PROMO SPESIAL IRFAN CLOUD!</b>\n\nDapatkan domain murah mulai Rp 15.000!\nWHM Hosting + cPanel gratis!\nLanding Page profesional mulai Rp 500k.\n\nHubungi: wa.me/62895341011865">🔥 Promo Domain</button>
+                    <button class="preset-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1 rounded-lg text-sm" data-msg="<b>🤖 Test Spam Bot - Edukasi</b>\n\nIni adalah pesan otomatis untuk testing.\nBot ini dibuat untuk keperluan edukasi.\n\nLearn more: irfancloud.id">🤖 Test Message</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-8 text-gray-500 text-sm">
+            <i class="fas fa-shield-alt"></i> Hanya untuk edukasi & testing | Jangan gunakan untuk spam berlebihan
+        </div>
+    </div>
+
+    <script>
+        let isSpamming = false;
+        let currentLoop = null;
+        let currentRequest = null;
+        
+        const logArea = document.getElementById('logArea');
+        const submitBtn = document.getElementById('submitBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const clearLog = document.getElementById('clearLog');
+        const exportLog = document.getElementById('exportLog');
+        
+        function addLog(message, type = 'info') {
+            const colors = { info: 'text-blue-400', success: 'text-green-400', error: 'text-red-400', warning: 'text-yellow-400' };
+            const logEntry = document.createElement('div');
+            logEntry.className = `py-1 border-b border-gray-800 ${colors[type]}`;
+            logEntry.innerHTML = `<span class="text-gray-500">[${new Date().toLocaleTimeString()}]</span> ${message}`;
+            logArea.appendChild(logEntry);
+            logEntry.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            
+            if (logArea.children.length > 500) {
+                logArea.removeChild(logArea.children[0]);
+            }
+        }
+        
+        function clearLogs() {
+            logArea.innerHTML = '<div class="text-gray-500 text-center py-10">📭 Log dibersihkan</div>';
+        }
+        
+        function exportLogs() {
+            let logs = '';
+            for (let i = 0; i < logArea.children.length; i++) {
+                logs += logArea.children[i].innerText + '\n';
+            }
+            const blob = new Blob([logs], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `spam_log_${new Date().toISOString()}.txt`;
+            a.click();
+            addLog('📁 Log diekspor ke file', 'success');
+        }
+        
+        async function sendMessage(botToken, chatId, pesan, index, total) {
+            const formData = new FormData();
+            formData.append('botToken', botToken);
+            formData.append('chatId', chatId);
+            formData.append('pesan', pesan);
+            formData.append('index', index);
+            
+            try {
+                const response = await fetch('send_bot.php', { method: 'POST', body: formData });
+                const result = await response.json();
+                if (result.success) {
+                    addLog(`✅ [${index}/${total}] Pesan terkirim ke ${chatId}`, 'success');
+                    return true;
+                } else {
+                    addLog(`❌ [${index}/${total}] Gagal: ${result.error}`, 'error');
+                    return false;
+                }
+            } catch (error) {
+                addLog(`❌ [${index}/${total}] Error: ${error.message}`, 'error');
+                return false;
+            }
+        }
+        
+        async function spamLoop(botToken, chatId, pesan, jumlah, delay, parallel) {
+            let success = 0;
+            let failed = 0;
+            let currentIndex = 0;
+            
+            while (isSpamming && (currentIndex < jumlah || jumlah === 0)) {
+                const batch = [];
+                for (let i = 0; i < parallel && (currentIndex < jumlah || jumlah === 0); i++) {
+                    currentIndex++;
+                    batch.push(sendMessage(botToken, chatId, pesan, currentIndex, jumlah === 0 ? '∞' : jumlah));
+                }
+                const results = await Promise.all(batch);
+                results.forEach(successful => {
+                    if (successful) success++;
+                    else failed++;
+                });
+                addLog(`📊 Progress: ${success} sukses, ${failed} gagal`, 'info');
+                if (delay > 0 && isSpamming && (currentIndex < jumlah || jumlah === 0)) {
+                    await new Promise(resolve => setTimeout(resolve, delay * 1000));
+                }
+            }
+            
+            if (!isSpamming) {
+                addLog('⏸️ Spam dihentikan oleh user', 'warning');
+            } else {
+                addLog(`🎉 Selesai! ${success} sukses, ${failed} gagal`, 'success');
+            }
+            return { success, failed };
+        }
+        
+        document.getElementById('spamForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const botToken = document.getElementById('botToken').value.trim();
+            const chatId = document.getElementById('chatId').value.trim();
+            const pesan = document.getElementById('pesan').value.trim();
+            let jumlah = parseInt(document.getElementById('jumlah').value);
+            const delay = parseFloat(document.getElementById('delay').value);
+            const parallel = parseInt(document.getElementById('parallel').value);
+            const loopMode = document.getElementById('loopMode').checked;
+            
+            if (!botToken || !chatId || !pesan) {
+                addLog('⚠️ Semua field harus diisi!', 'warning');
+                return;
+            }
+            
+            if (loopMode) jumlah = 0;
+            
+            if (isSpamming) {
+                addLog('⚠️ Spam sedang berjalan! Stop dulu.', 'warning');
+                return;
+            }
+            
+            isSpamming = true;
+            submitBtn.classList.add('hidden');
+            stopBtn.classList.remove('hidden');
+            addLog(`🚀 START SPAM MODE! Target: ${chatId} | Mode: ${loopMode ? 'INFINITE LOOP' : jumlah + 'x'} | Delay: ${delay}s | Parallel: ${parallel}`, 'info');
+            
+            try {
+                await spamLoop(botToken, chatId, pesan, jumlah, delay, parallel);
+            } catch (error) {
+                addLog(`💥 Error: ${error.message}`, 'error');
+            }
+            
+            isSpamming = false;
+            submitBtn.classList.remove('hidden');
+            stopBtn.classList.add('hidden');
+        });
+        
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            if (isSpamming) {
+                isSpamming = false;
+                addLog('🛑 Menghentikan spam...', 'warning');
+            }
+        });
+        
+        clearLog.addEventListener('click', clearLogs);
+        exportLog.addEventListener('click', exportLogs);
+        
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const msg = btn.getAttribute('data-msg');
+                document.getElementById('pesan').value = msg;
+                addLog('📋 Preset pesan dimuat', 'info');
+            });
+        });
+        
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('liveTime').innerHTML = `<i class="far fa-clock mr-1"></i> ${now.toLocaleTimeString()}`;
+        }, 1000);
+    </script>
+</body>
+</html>
